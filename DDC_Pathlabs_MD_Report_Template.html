@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DDC Pathlabs - Molecular Diagnostics Report Template</title>
+  <style>
+    :root {
+      --green: #1f8b4c;
+      --light-green: #eaf6ee;
+      --border: #2f2f2f;
+      --text: #111;
+      --muted: #666;
+      --bg: #fff;
+      --font: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #f4f4f4;
+      color: var(--text);
+      font-family: var(--font);
+      line-height: 1.35;
+    }
+
+    .page {
+      width: 210mm;
+      min-height: 297mm;
+      margin: 10px auto;
+      padding: 12mm;
+      background: var(--bg);
+      border: 1px solid #ddd;
+      page-break-after: always;
+    }
+
+    .toc {
+      border: 2px solid var(--green);
+      background: var(--light-green);
+      padding: 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .green-rule {
+      height: 5px;
+      background: var(--green);
+      margin: 8px 0 12px;
+    }
+
+    .header-logo {
+      width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      display: block;
+    }
+
+    .bordered {
+      border: 1px solid var(--border);
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .bordered th,
+    .bordered td {
+      border: 1px solid var(--border);
+      padding: 6px 8px;
+      vertical-align: top;
+    }
+    .bordered th {
+      background: #f1f1f1;
+      text-align: left;
+    }
+
+    .info-grid td:first-child,
+    .info-grid td:nth-child(3) {
+      width: 18%;
+      font-weight: bold;
+      background: #fafafa;
+    }
+
+    .dept-title {
+      text-align: center;
+      font-size: 16px;
+      font-weight: bold;
+      margin: 12px 0 4px;
+      text-transform: uppercase;
+    }
+
+    .test-title,
+    .test-subtitle {
+      text-align: center;
+      margin: 0;
+    }
+    .test-title { font-size: 18px; font-weight: bold; }
+    .test-subtitle { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+
+    .assay-title {
+      font-size: 14px;
+      font-weight: bold;
+      background: var(--light-green);
+      border-left: 5px solid var(--green);
+      padding: 6px 8px;
+      margin: 10px 0 8px;
+    }
+
+    .image-box {
+      border: 2px dashed #888;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #555;
+      font-size: 12px;
+      margin-bottom: 10px;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .status-line,
+    .end-of-report {
+      text-align: center;
+      font-weight: bold;
+      margin: 10px 0;
+    }
+
+    .sig-table td {
+      height: 58px;
+      vertical-align: bottom;
+      text-align: center;
+      font-size: 12px;
+    }
+
+    .small-note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    @media print {
+      body { background: #fff; }
+      .page {
+        width: 100%;
+        min-height: 0;
+        margin: 0;
+        border: 0;
+        box-shadow: none;
+        page-break-after: always;
+      }
+      .page:last-child { page-break-after: auto; }
+    }
+  </style>
+</head>
+<body>
+<!--
+  ╔══════════════════════════════════════════════════════════════╗
+  ║   DDC PATHLABS — MOLECULAR DIAGNOSTICS REPORT TEMPLATE      ║
+  ║   HOW TO USE THIS TEMPLATE                                   ║
+  ╠══════════════════════════════════════════════════════════════╣
+  ║ 1. SINGLE TEST REPORT:                                       ║
+  ║    • Fill in Patient Info fields (replace ____ blanks)       ║
+  ║    • Edit Test Title and Subtitle for your specific test     ║
+  ║    • In the Result Table: add/remove rows as needed          ║
+  ║    • Delete sections not applicable to your test             ║
+  ║      (e.g. Ct Value Table for FISH; Image Box for PCR)       ║
+  ║    • Fill in or auto-populate Interpretation text            ║
+  ║    • Update Limitations and References for the test          ║
+  ║    • Fill in doctor names and registration numbers           ║
+  ║                                                              ║
+  ║ 2. MULTIPLE ASSAY / PANEL REPORT:                            ║
+  ║    • Add a Profile Summary table after the dept heading      ║
+  ║    • Duplicate the "ASSAY BLOCK" (marked below) for each     ║
+  ║      assay in the panel                                      ║
+  ║    • Each assay block has its own result table, image box,   ║
+  ║      interpretation, and comments                            ║
+  ║    • Add an Overall Interpretation section at the end        ║
+  ║                                                              ║
+  ║ 3. TESTS WITH IMAGES (FISH, Karyotyping):                    ║
+  ║    • Keep the Image Box / Image Table sections               ║
+  ║    • Replace the dashed placeholder with an <img> tag        ║
+  ║      pointing to your actual image file                      ║
+  ║    • For karyotyping: use the 3-column image table           ║
+  ║    • For single image (normal case): use single image box    ║
+  ║                                                              ║
+  ║ 4. TESTS WITHOUT IMAGES (PCR, CBNAAT):                       ║
+  ║    • Delete the Image Box section entirely                   ║
+  ║                                                              ║
+  ║ 5. CONSULTANT TITLE:                                         ║
+  ║    • Change "Consultant Molecular Pathologist" to the        ║
+  ║      appropriate specialty (e.g. Microbiologist,             ║
+  ║      Cytogeneticist) for the reporting doctor                ║
+  ╚══════════════════════════════════════════════════════════════╝
+-->
+
+  <section class="page">
+    <div class="toc">
+      <strong>Page 0 — Usage Guide / Table of Contents</strong><br />
+      Use this master template to prepare any DDC Pathlabs Molecular Diagnostics report. Keep only sections applicable to your test.
+    </div>
+
+    <table class="bordered">
+      <thead>
+        <tr>
+          <th>Test Type</th>
+          <th>Keep</th>
+          <th>Remove</th>
+          <th>Special</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>PCR / Real-Time PCR</td>
+          <td>Result Table, Ct Table, Interpretation, Limitations</td>
+          <td>Image Box, Image Table</td>
+          <td>Add Ct reference ranges</td>
+        </tr>
+        <tr>
+          <td>CBNAAT (GeneXpert)</td>
+          <td>Result Table, Interpretation matrix, Limitations, References</td>
+          <td>Image Box, Ct Table</td>
+          <td>Add MTB detection level table</td>
+        </tr>
+        <tr>
+          <td>FISH Panel</td>
+          <td>Result Table per assay, Image Box per assay, Profile Summary</td>
+          <td>Ct Table, References section</td>
+          <td>Duplicate assay block per target</td>
+        </tr>
+        <tr>
+          <td>Karyotyping</td>
+          <td>Result Table, Image Table (3-col), Comments</td>
+          <td>Ct Table</td>
+          <td>Use ISCN nomenclature field</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="small-note">Next page contains the master report body to customize for each test type.</p>
+  </section>
+
+  <section class="page">
+    <img
+      class="header-logo"
+      alt="DDC Pathlabs Header"
+      src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxAQEBAQEBAVFRUVFRUVFRUVFRUVFRUQFRUWFhUVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGxAQGy0lICUtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLf/AABEIABQAFAMBIgACEQEDEQH/xAAXAAADAQAAAAAAAAAAAAAAAAAAAQID/8QAFhABAQEAAAAAAAAAAAAAAAAAAQAC/9oADAMBAAIQAxAAAAG4HB//xAAZEAEAAgMAAAAAAAAAAAAAAAABABEhMWH/2gAIAQEAAT8A0RWEQ7mZ/8QAFxEBAAMAAAAAAAAAAAAAAAAAABEhQf/aAAgBAgEBPwCfP//EABcRAAMBAAAAAAAAAAAAAAAAAAABERL/2gAIAQMBAT8Aop//2Q=="
+    />
+    <div class="green-rule"></div>
+
+    <table class="bordered info-grid">
+      <tr><td>Name</td><td>________________________</td><td>Lab No</td><td>________________________</td></tr>
+      <tr><td>Age / Sex</td><td>________________________</td><td>UHID</td><td>________________________</td></tr>
+      <tr><td>Referring Doctor</td><td>________________________</td><td>Hospital</td><td>________________________</td></tr>
+      <tr><td>Specimen</td><td>________________________</td><td>Clinical Indication</td><td>________________________</td></tr>
+      <tr><td>Received On</td><td>________________________</td><td>Reported On</td><td>________________________</td></tr>
+    </table>
+
+    <table class="bordered">
+      <tr>
+        <th style="width:45%">Test Description</th>
+        <th style="width:27%">Value Observed</th>
+        <th style="width:28%">Biological Reference Interval</th>
+      </tr>
+      <tr>
+        <td>________________________</td>
+        <td>________________________</td>
+        <td>________________________</td>
+      </tr>
+    </table>
+
+    <div class="dept-title">DEPARTMENT OF MOLECULAR DIAGNOSTICS</div>
+    <h1 class="test-title">________________________</h1>
+    <p class="test-subtitle">________________________</p>
+
+    <!-- SECTION: PROFILE SUMMARY TABLE — Include only for panel/multi-assay reports. Delete for single-test reports. -->
+    <table class="bordered">
+      <tr><th>Assay</th><th>Target</th><th>Result Summary</th></tr>
+      <tr><td>________________________</td><td>________________________</td><td>________________________</td></tr>
+    </table>
+
+    <!-- ASSAY BLOCK START — For panel reports: duplicate everything between ASSAY BLOCK START and ASSAY BLOCK END for each additional assay. -->
+    <div class="assay-title">ASSAY NAME: ________________________</div>
+
+    <!-- SECTION: TEST RESULT TABLE — Keep and fill in results. Add/remove rows for your test's targets. -->
+    <table class="bordered">
+      <tr><th>Target / Marker</th><th>Observed Result</th><th>Reference / Cutoff</th></tr>
+      <tr><td>________________________</td><td>________________________</td><td>________________________</td></tr>
+      <tr><td>________________________</td><td>________________________</td><td>________________________</td></tr>
+    </table>
+
+    <!-- SECTION: FINAL RESULT BOX — Replace the example text with the actual final result. -->
+    <table class="bordered">
+      <tr><th>Final Result</th></tr>
+      <tr><td><strong>EXAMPLE:</strong> ________________________</td></tr>
+    </table>
+
+    <!-- SECTION: INTERPRETATION — Replace placeholder text with interpretation. For CBNAAT use a table; for PCR use a paragraph. -->
+    <table class="bordered">
+      <tr><th>Interpretation</th></tr>
+      <tr><td>________________________</td></tr>
+    </table>
+
+    <!-- SECTION: TEST INFORMATION TABLE — Keep relevant rows, delete rows not applicable to your test. -->
+    <table class="bordered">
+      <tr><th>Parameter</th><th>Value</th></tr>
+      <tr><td>Method</td><td>________________________</td></tr>
+      <tr><td>Instrument / Platform</td><td>________________________</td></tr>
+      <tr><td>Gene / Target</td><td>________________________</td></tr>
+      <tr><td>Internal Control</td><td>________________________</td></tr>
+      <tr><td>ISCN Nomenclature (for Karyotyping)</td><td>________________________</td></tr>
+    </table>
+
+    <!-- SECTION: Ct VALUE / GRADING TABLE — Keep only if your test uses Ct values or a graded scale (PCR/CBNAAT). Delete entirely for FISH or Karyotyping. -->
+    <table class="bordered">
+      <tr><th>Grade / Ct Range</th><th>Interpretation</th></tr>
+      <tr><td>________________________</td><td>________________________</td></tr>
+      <tr><td>________________________</td><td>________________________</td></tr>
+    </table>
+
+    <!-- SECTION: CLINICAL SIGNIFICANCE — Edit paragraph text relevant to the test. -->
+    <table class="bordered">
+      <tr><th>Clinical Significance</th></tr>
+      <tr><td>________________________</td></tr>
+    </table>
+
+    <!-- SECTION: LIMITATIONS — Edit bullet points for the specific test. -->
+    <table class="bordered">
+      <tr><th>Limitations</th></tr>
+      <tr>
+        <td>
+          <ul>
+            <li>________________________</li>
+            <li>________________________</li>
+            <li>________________________</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <!-- SECTION: REFERENCES — Add or remove references specific to the test. -->
+    <table class="bordered">
+      <tr><th>References</th></tr>
+      <tr>
+        <td>
+          <ol>
+            <li>________________________</li>
+            <li>________________________</li>
+            <li>________________________</li>
+          </ol>
+        </td>
+      </tr>
+    </table>
+
+    <!-- SECTION: COMMENTS / REMARKS — Free-text block for pathologist remarks. -->
+    <table class="bordered">
+      <tr><th>Comments / Remarks</th></tr>
+      <tr><td>________________________</td></tr>
+    </table>
+
+    <!-- IMAGE BOX — Keep for FISH and Karyotyping. Delete for PCR/CBNAAT. Replace placeholder div with <img> tag for actual images. -->
+    <div class="image-box">IMAGE PLACEHOLDER — replace this box with your <img src="..." alt="Assay image" /></div>
+
+    <!-- IMAGE TABLE (3-column) — Use for Karyotyping when multiple metaphase images are needed. Delete for other tests. -->
+    <table class="bordered">
+      <tr><th colspan="3">Karyotyping Image Table</th></tr>
+      <tr>
+        <td style="width:33.33%; text-align:center;">Image 1<br />________________________</td>
+        <td style="width:33.33%; text-align:center;">Image 2<br />________________________</td>
+        <td style="width:33.33%; text-align:center;">Image 3<br />________________________</td>
+      </tr>
+    </table>
+    <!-- ASSAY BLOCK END -->
+
+    <div class="status-line">FINAL REPORT</div>
+
+    <table class="bordered sig-table">
+      <tr>
+        <td>
+          ________________________<br />
+          Consultant Molecular Pathologist<br />
+          Reg. No: ________________________
+        </td>
+        <td>
+          ________________________<br />
+          Lab Director<br />
+          Reg. No: ________________________
+        </td>
+      </tr>
+    </table>
+
+    <div class="green-rule"></div>
+    <div class="end-of-report">END OF REPORT</div>
+  </section>
+</body>
+</html>
